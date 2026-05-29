@@ -1,0 +1,12 @@
+# Netlify build config for this Flutter web app.
+# Netlify images don't ship Flutter, so we clone the stable SDK and build
+# the web bundle, then publish the static output in build/web.
+[build]
+  publish = "build/web"
+  command = "git clone https://github.com/flutter/flutter.git --depth 1 -b stable && ./flutter/bin/flutter pub get && ./flutter/bin/flutter build web --release --no-tree-shake-icons"
+
+# SPA fallback so client-side routes resolve to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
